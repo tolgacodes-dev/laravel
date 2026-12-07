@@ -12,24 +12,33 @@ php -v
 composer -V
 ```
 
-If either command is unavailable, detect the user's operating system and install the prerequisites with the appropriate command:
+If either command is unavailable, detect the user's operating system and install PHP 8.3 or newer and Composer through a package manager that is already installed and configured by the user. Do not bootstrap a package manager or execute a downloaded installer script. If the appropriate package manager is unavailable, ask the user to provision the prerequisites.
 
 macOS:
 
 ```sh
-/bin/bash -c "$(curl -fsSL https://php.new/install/mac/8.5)"
+brew install php composer
 ```
 
 Windows PowerShell:
 
 ```powershell
-Set-ExecutionPolicy Bypass -Scope Process -Force; [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072; iex ((New-Object System.Net.WebClient).DownloadString('https://php.new/install/windows/8.5'))
+winget install --exact --id PHP.PHP.8.5
+winget install --exact --id Composer.Composer
 ```
 
 Linux:
 
 ```sh
-/bin/bash -c "$(curl -fsSL https://php.new/install/linux/8.5)"
+# Debian or Ubuntu
+sudo apt-get update
+sudo apt-get install php-cli composer
+
+# Fedora or RHEL
+sudo dnf install php-cli composer
+
+# Alpine Linux
+sudo apk add php composer
 ```
 
 After installation, ask the user to restart their terminal. If the agent needs the restarted shell to continue, ask the user to reopen their terminal and rerun their original prompt.
